@@ -90,13 +90,6 @@ onMounted(async () => {
               </span>
             </div>
 
-            <div class="journey-card-number">
-              {{
-                String(journey.id)
-                  .padStart(2, '0')
-              }}
-            </div>
-
             <div class="journey-card-meta">
               <span v-if="journey.region" class="journey-region">
                 📍 {{ journey.region }}

@@ -7408,3 +7408,305 @@ span:nth-child(3) {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* ===================================
+   HÀNH TRÌNH NỔI BẬT - GIAO DIỆN MỚI
+=================================== */
+
+.featured-grid-new {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+.featured-card-new {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(65, 49, 30, 0.08);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.featured-card-new:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(65, 49, 30, 0.13);
+}
+
+.featured-image-new {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+}
+
+.featured-image-new img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.featured-card-new:hover .featured-image-new img {
+  transform: scale(1.05);
+}
+
+.featured-content-new {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 16px;
+}
+
+.featured-content-new .featured-journey-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.featured-content-new h3 {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #3c3025;
+  margin: 0;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.featured-description-new {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #756b60;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featured-content-new .featured-location-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.featured-content-new .featured-journey-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.featured-view-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.featured-view-all-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border: 1px solid #2f633d;
+  border-radius: 50px;
+  color: #2f633d;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.featured-view-all-button:hover {
+  background: #2f633d;
+  color: #ffffff;
+}
+
+/* Máy tính bảng */
+
+@media (max-width: 1024px) {
+  .featured-grid-new {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Điện thoại */
+
+@media (max-width: 640px) {
+  .featured-grid-new {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .featured-image-new {
+    height: 210px;
+  }
+
+  .featured-content-new {
+    padding: 20px;
+  }
+
+  .featured-content-new h3 {
+    font-size: 23px;
+  }
+}
+
+/* ===================================
+   CẬP NHẬT GIAO DIỆN HUY HIỆU ECOVEL
+=================================== */
+
+.achievements-page .badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.achievements-page .badge-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.achievements-page .badge-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(65, 49, 30, 0.12);
+}
+
+/* Trạng thái huy hiệu */
+
+.achievements-page .badge-card-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+/* Hình ảnh huy hiệu */
+
+.achievements-page .badge-card .badge-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 120px;
+  margin: 20px auto 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.achievements-page .badge-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.achievements-page .badge-icon span {
+  font-size: 64px;
+  line-height: 1;
+}
+
+/* Huy hiệu đã mở khóa */
+
+.achievements-page .badge-card.unlocked .badge-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.achievements-page .badge-card.unlocked:hover .badge-icon img {
+  transform: scale(1.08);
+}
+
+/* Huy hiệu chưa mở khóa */
+
+.achievements-page .badge-card.locked .badge-icon {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+/* Nội dung huy hiệu */
+
+.achievements-page .badge-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.achievements-page .badge-card-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #3c3025;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.achievements-page .badge-card-content > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Căn thông tin xuống cuối thẻ */
+
+.achievements-page .badge-earned-info,
+.achievements-page .badge-locked-info {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Máy tính bảng */
+
+@media (max-width: 1024px) {
+  .achievements-page .badges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Điện thoại */
+
+@media (max-width: 640px) {
+  .achievements-page .badges-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .achievements-page .badge-card .badge-icon {
+    width: 100px;
+    height: 100px;
+    margin: 16px auto 20px;
+  }
+
+  .achievements-page .badge-card-content h2 {
+    font-size: 22px;
+  }
+}
+/* Sửa lỗi hiển thị dấu tiếng Việt */
+
+.achievements-page .badge-card-content h2 {
+  font-family: "Times New Roman", serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  font-size: 24px;
+  line-height: 1.4;
+}

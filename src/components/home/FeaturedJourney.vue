@@ -1,3 +1,4 @@
+
 <script setup>
 import {
   computed,
@@ -13,32 +14,28 @@ const journeys = ref([])
 const loading = ref(true)
 const errorMessage = ref('')
 
-const featuredJourney = computed(() => {
-  return journeys.value[0] ?? null
-})
+const featuredJourneys = computed(() => {
+  return [...journeys.value]
+    .sort((a, b) => b.id - a.id)
+    .slice(0, 3)
+    .reverse()
+    .map(journey => {
+      const locations = [
+        ...(journey.journey_locations ?? [])
+      ]
+        .sort((a, b) => a.stop_order - b.stop_order)
+        .map(item => item.locations)
+        .filter(Boolean)
 
-const journeyLocations = computed(() => {
-  if (!featuredJourney.value) {
-    return []
-  }
-
-  return [
-    ...(featuredJourney.value.journey_locations ?? [])
-  ]
-    .sort(
-      (a, b) =>
-        a.stop_order - b.stop_order
-    )
-    .map(item => item.locations)
-    .filter(Boolean)
-})
-
-const journeyImage = computed(() => {
-  return (
-    featuredJourney.value?.cover_image_url ||
-    journeyLocations.value[0]?.image_url ||
-    '/images/Dinh_Doc_Lap.jpg'
-  )
+      return {
+        ...journey,
+        locations,
+        image:
+          journey.cover_image_url ||
+          locations[0]?.image_url ||
+          '/images/Dinh_Doc_Lap.jpg'
+      }
+    })
 })
 
 onMounted(async () => {
@@ -70,8 +67,9 @@ onMounted(async () => {
       </h2>
 
       <p>
-        Mỗi hành trình kết nối những điểm đến
-        theo một chủ đề văn hóa và di sản riêng.
+        Từ miền Tây sông nước đến những miền di sản
+        và thiên nhiên hùng vĩ, mỗi hành trình
+        đều mang một dấu ấn riêng.
       </p>
     </div>
 
@@ -89,60 +87,74 @@ onMounted(async () => {
       {{ errorMessage }}
     </p>
 
-    <div
-      v-else-if="featuredJourney"
-      class="featured-journey-card"
-    >
-      <div class="featured-journey-image">
-        <img
-          :src="journeyImage"
-          :alt="featuredJourney.name"
-        />
+    <template v-else-if="featuredJourneys.length">
+      <div class="featured-grid-new">
+        <article
+          v-for="journey in featuredJourneys"
+          :key="journey.id"
+          class="featured-card-new"
+        >
+          <div class="featured-image-new">
+            <img
+              :src="journey.image"
+              :alt="journey.name"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="featured-content-new">
+            <div class="featured-journey-top">
+              <span class="journey-badge-new">
+                HÀNH TRÌNH
+              </span>
+
+              <span class="journey-count-new">
+                {{ journey.locations.length }} điểm đến
+              </span>
+            </div>
+
+            <h3>
+              {{ journey.name }}
+            </h3>
+
+            <p class="featured-description-new">
+              {{
+                journey.description ||
+                'Khám phá những điểm đến thú vị cùng ECOVEL.'
+              }}
+            </p>
+
+            <div
+              v-if="journey.locations.length"
+              class="featured-location-list"
+            >
+              <span
+                v-for="location in journey.locations"
+                :key="location.id"
+              >
+                {{ location.name }}
+              </span>
+            </div>
+
+            <RouterLink
+              :to="`/journeys/${journey.id}`"
+              class="featured-journey-button"
+            >
+              Khám phá hành trình →
+            </RouterLink>
+          </div>
+        </article>
       </div>
 
-      <div class="featured-journey-content">
-        <div class="featured-journey-top">
-          <span class="journey-badge-new">
-            HÀNH TRÌNH
-          </span>
-
-          <span class="journey-count-new">
-            {{ journeyLocations.length }}
-            điểm đến
-          </span>
-        </div>
-
-        <h3>
-          {{ featuredJourney.name }}
-        </h3>
-
-        <p class="featured-description">
-          {{
-            featuredJourney.description ||
-            'Khám phá những địa điểm di sản nổi bật cùng ECOVEL.'
-          }}
-        </p>
-
-        <div
-          v-if="journeyLocations.length"
-          class="featured-location-list"
-        >
-          <span
-            v-for="location in journeyLocations"
-            :key="location.id"
-          >
-            {{ location.name }}
-          </span>
-        </div>
-
+      <div class="featured-view-all">
         <RouterLink
-          :to="`/journeys/${featuredJourney.id}`"
-          class="featured-journey-button"
+          to="/journeys"
+          class="featured-view-all-button"
         >
-          Khám phá hành trình →
+          Xem tất cả hành trình →
         </RouterLink>
       </div>
-    </div>
+    </template>
 
     <p
       v-else
