@@ -1,3 +1,4 @@
+
 <script setup>
 import {
   computed,
@@ -29,6 +30,11 @@ const router = useRouter()
 
 
 onMounted(async () => {
+  document.addEventListener(
+    'click',
+    handleOutsideClick
+  )
+
   try {
     profile.value =
       await getCurrentProfile()
@@ -38,11 +44,6 @@ onMounted(async () => {
       error
     )
   }
-
-  document.addEventListener(
-    'click',
-    handleOutsideClick
-  )
 })
 
 
@@ -75,6 +76,7 @@ function closeMenu() {
 
 function closeAccount() {
   accountOpen.value = false
+  menuOpen.value = false
 }
 
 
@@ -146,6 +148,7 @@ async function handleLogout() {
         active: menuOpen
       }"
       aria-label="Mở menu"
+      :aria-expanded="menuOpen"
       @click="
         menuOpen = !menuOpen
       "
@@ -207,6 +210,7 @@ async function handleLogout() {
         type="button"
         class="header-avatar-button"
         aria-label="Tài khoản"
+        :aria-expanded="accountOpen"
         @click="toggleAccount"
       >
         <img
@@ -240,11 +244,11 @@ async function handleLogout() {
 
           <!-- LOGGED IN -->
           <template v-if="profile">
+
             <div class="account-user">
+
               <div
-                class="
-                  account-dropdown-avatar
-                "
+                class="account-dropdown-avatar"
               >
                 <img
                   v-if="
@@ -274,21 +278,19 @@ async function handleLogout() {
                   {{ profile.email }}
                 </span>
               </div>
+
             </div>
 
 
             <div
-              class="
-                account-dropdown-divider
-              "
+              class="account-dropdown-divider"
             ></div>
 
 
+            <!-- HỒ SƠ CÁ NHÂN -->
             <RouterLink
               to="/profile"
-              class="
-                account-dropdown-item
-              "
+              class="account-dropdown-item"
               @click="closeAccount"
             >
               <span>
@@ -299,11 +301,10 @@ async function handleLogout() {
             </RouterLink>
 
 
+            <!-- THÀNH TỰU -->
             <RouterLink
               to="/achievements"
-              class="
-                account-dropdown-item
-              "
+              class="account-dropdown-item"
               @click="closeAccount"
             >
               <span>
@@ -314,6 +315,21 @@ async function handleLogout() {
             </RouterLink>
 
 
+            <!-- NHẬT KÝ CÁ NHÂN -->
+            <RouterLink
+              to="/diary"
+              class="account-dropdown-item"
+              @click="closeAccount"
+            >
+              <span>
+                📖
+              </span>
+
+              Nhật ký của tôi
+            </RouterLink>
+
+
+            <!-- CHECK-IN -->
             <RouterLink
               to="/checkin"
               class="
@@ -331,12 +347,11 @@ async function handleLogout() {
 
 
             <div
-              class="
-                account-dropdown-divider
-              "
+              class="account-dropdown-divider"
             ></div>
 
 
+            <!-- ĐĂNG XUẤT -->
             <button
               type="button"
               class="
@@ -351,15 +366,15 @@ async function handleLogout() {
 
               Đăng xuất
             </button>
+
           </template>
 
 
           <!-- NOT LOGGED IN -->
           <template v-else>
+
             <div
-              class="
-                account-login-heading
-              "
+              class="account-login-heading"
             >
               <span>
                 ECOVEL
@@ -379,13 +394,12 @@ async function handleLogout() {
 
             <RouterLink
               to="/auth"
-              class="
-                account-login-button
-              "
+              class="account-login-button"
               @click="closeAccount"
             >
               Đăng nhập
             </RouterLink>
+
           </template>
 
         </div>

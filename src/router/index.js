@@ -1,3 +1,4 @@
+
 import {
   createRouter,
   createWebHistory
@@ -19,6 +20,7 @@ import LocationDetailView from '../views/LocationDetailView.vue'
 import ForgotPasswordView from '../views/ForgotPasswordView.vue'
 import ResetPasswordView from '../views/ResetPasswordView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
+import DiaryView from '../views/DiaryView.vue'
 
 const routes = [
   {
@@ -93,16 +95,24 @@ const routes = [
     }
   },
 
+  /* =========================================
+     NHẬT KÝ HÀNH TRÌNH CÁ NHÂN
+     ========================================= */
+
+  {
+    path: '/diary',
+    name: 'diary',
+    component: DiaryView,
+
+    meta: {
+      requiresAuth: true
+    }
+  },
+
   {
     path: '/auth',
     name: 'auth',
     component: AuthView
-  },
-
-  {
-    path: '/:pathMatch(.*)*',
-    name: 'not-found',
-    component: NotFoundView
   },
 
   {
@@ -115,6 +125,12 @@ const routes = [
     path: '/reset-password',
     name: 'reset-password',
     component: ResetPasswordView
+  },
+
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: NotFoundView
   }
 ]
 

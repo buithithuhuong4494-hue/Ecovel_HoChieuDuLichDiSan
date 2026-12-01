@@ -1,0 +1,1258 @@
+
+/* =========================================
+   ECOVEL - NHẬT KÝ HÀNH TRÌNH CÁ NHÂN
+   ========================================= */
+
+.diary-page {
+  min-height: 100vh;
+  background: #f5f1e7;
+  color: #3c3025;
+  padding: 60px 24px 90px;
+  font-family: Arial, sans-serif;
+  font-synthesis: none;
+}
+
+.diary-page * {
+  box-sizing: border-box;
+}
+
+.diary-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   FONT CHỮ TIẾNG VIỆT
+   ========================================= */
+
+.diary-page h1,
+.diary-page h2,
+.diary-page h3 {
+  font-family: "Times New Roman", serif;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  color: #3c3025;
+}
+
+.diary-page input,
+.diary-page select,
+.diary-page textarea,
+.diary-page button {
+  font-family: Arial, sans-serif;
+  letter-spacing: normal;
+}
+
+/* =========================================
+   BANNER NHẬT KÝ
+   ========================================= */
+
+.diary-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fffdf8;
+  box-shadow: 0 15px 40px rgba(64, 48, 30, 0.05);
+}
+
+.diary-hero-content {
+  padding: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.diary-label {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #e7efe6;
+  color: #2f633d;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.5;
+}
+
+.diary-hero h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.diary-hero p {
+  color: #756b60;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0 0 26px;
+}
+
+.diary-hero-image {
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.diary-hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   NÚT THAO TÁC
+   ========================================= */
+
+.diary-page button {
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+.diary-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.diary-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 30px;
+  background: #2f633d;
+  color: #ffffff;
+  padding: 14px 25px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.diary-primary-button:hover:not(:disabled) {
+  background: #214b2d;
+  transform: translateY(-2px);
+}
+
+.diary-secondary-button {
+  background: transparent;
+  border: 1px solid #bfb6a8;
+  color: #3c3025;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.diary-secondary-button:hover:not(:disabled) {
+  background: #f0ece3;
+}
+
+/* =========================================
+   THỐNG KÊ NHẬT KÝ
+   ========================================= */
+
+.diary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 30px 0 45px;
+}
+
+.diary-stat {
+  background: #fffdf9;
+  border: 1px solid #e8e2d7;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.diary-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(64, 48, 30, 0.06);
+}
+
+.diary-stat span {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.diary-stat strong {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2f633d;
+}
+
+.diary-stat p {
+  color: #756b60;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+/* =========================================
+   FORM VIẾT NHẬT KÝ
+   ========================================= */
+
+.diary-form-card {
+  background: #fffdf9;
+  border: 1px solid #e8e2d7;
+  border-radius: 24px;
+  padding: 35px;
+  margin-bottom: 45px;
+  box-shadow: 0 12px 35px rgba(64, 48, 30, 0.05);
+}
+
+.diary-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.diary-form-heading h2,
+.diary-collection h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  margin: 15px 0 10px;
+}
+
+.diary-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: #eee9df;
+  color: #3c3025;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.diary-close:hover:not(:disabled) {
+  background: #e0d9cb;
+}
+
+.diary-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.diary-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.diary-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.diary-field label {
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3c3025;
+}
+
+.diary-field input,
+.diary-field select,
+.diary-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #ded7cb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #3c3025;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.diary-field input::placeholder,
+.diary-field textarea::placeholder {
+  color: #938b80;
+  opacity: 1;
+}
+
+.diary-field input:focus,
+.diary-field select:focus,
+.diary-field textarea:focus {
+  outline: none;
+  border-color: #2f633d;
+  box-shadow: 0 0 0 3px rgba(47, 99, 61, 0.12);
+}
+
+.diary-field select {
+  cursor: pointer;
+}
+
+.diary-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.diary-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================
+   KHU VỰC TẢI HÌNH ẢNH
+   ========================================= */
+
+.diary-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 35px 20px;
+  border: 2px dashed #b7c8b1;
+  border-radius: 16px;
+  background: #f2f6ef;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.diary-upload:hover {
+  background: #e8f0e5;
+  border-color: #2f633d;
+}
+
+.diary-upload span {
+  font-size: 32px;
+  line-height: 1.5;
+}
+
+.diary-upload strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2f633d;
+}
+
+.diary-upload small {
+  color: #756b60;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.diary-upload input {
+  display: none;
+}
+
+/* =========================================
+   XEM TRƯỚC HÌNH ẢNH
+   ========================================= */
+
+.diary-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(110px, 1fr)
+  );
+  gap: 12px;
+}
+
+.diary-preview {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e7ece0;
+}
+
+.diary-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.diary-preview button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 12px;
+  transition: background 0.2s ease;
+}
+
+.diary-preview button:hover:not(:disabled) {
+  background: #a64d43;
+}
+
+/* =========================================
+   THÔNG BÁO QUYỀN RIÊNG TƯ
+   ========================================= */
+
+.diary-privacy {
+  margin: 22px 0;
+  padding: 14px 16px;
+  background: #f1eee5;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #756b60;
+}
+
+/* =========================================
+   THÔNG BÁO THÀNH CÔNG VÀ LỖI
+   ========================================= */
+
+.diary-message {
+  padding: 15px 20px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.diary-error {
+  background: #fbe8e5;
+  border: 1px solid #efd0ca;
+  color: #9d342a;
+}
+
+.diary-success {
+  background: #e3efe2;
+  border: 1px solid #c9dfc7;
+  color: #2f633d;
+}
+
+/* =========================================
+   BỘ SƯU TẬP NHẬT KÝ
+   ========================================= */
+
+.diary-collection {
+  margin-top: 10px;
+}
+
+.diary-section-description {
+  color: #756b60;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 28px;
+}
+
+/* =========================================
+   TRẠNG THÁI CHƯA CÓ NHẬT KÝ
+   ========================================= */
+
+.diary-empty {
+  background: #fffdf9;
+  border: 1px dashed #d5cbb9;
+  border-radius: 24px;
+  text-align: center;
+  padding: 60px 25px;
+  color: #756b60;
+  line-height: 1.8;
+}
+
+.diary-empty-icon {
+  display: block;
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.diary-empty h3 {
+  font-family: "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 15px 0;
+}
+
+.diary-empty p {
+  color: #756b60;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+/* =========================================
+   DANH SÁCH NHẬT KÝ CÁ NHÂN
+   ========================================= */
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.diary-card {
+  background: #fffdf9;
+  border: 1px solid #e8e2d7;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(64, 48, 30, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.diary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(64, 48, 30, 0.09);
+}
+
+/* =========================================
+   ẢNH ĐẠI DIỆN NHẬT KÝ
+   ========================================= */
+
+.diary-card-image {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.diary-card-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.diary-card:hover .diary-card-image > img {
+  transform: scale(1.04);
+}
+
+.diary-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #e7ece0;
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+}
+
+.diary-image-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   NỘI DUNG BÀI NHẬT KÝ
+   ========================================= */
+
+.diary-card-content {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.diary-journey-name {
+  display: inline-block;
+  color: #2f633d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.diary-card h3 {
+  font-family: "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.diary-date {
+  color: #93805f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.diary-card-text {
+  color: #756b60;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 15px 0;
+}
+
+/* =========================================
+   BỘ SƯU TẬP ẢNH TRONG NHẬT KÝ
+   ========================================= */
+
+.diary-card-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.diary-card-gallery a {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.diary-card-gallery img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.diary-card-gallery a:hover img {
+  transform: scale(1.08);
+  opacity: 0.9;
+}
+
+/* =========================================
+   CHỈNH SỬA VÀ XÓA NHẬT KÝ
+   ========================================= */
+
+.diary-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #e9e2d6;
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+.diary-edit-button,
+.diary-delete-button {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.diary-edit-button {
+  background: #e7efe6;
+  color: #2f633d;
+}
+
+.diary-edit-button:hover:not(:disabled) {
+  background: #d5e5d2;
+}
+
+.diary-delete-button {
+  background: #f9ebe7;
+  color: #a64d43;
+}
+
+.diary-delete-button:hover:not(:disabled) {
+  background: #f1d8d2;
+}
+
+/* =========================================
+   RESPONSIVE - MÁY TÍNH BẢNG
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .diary-page {
+    padding: 40px 24px 70px;
+  }
+
+  .diary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diary-hero-content {
+    padding: 35px;
+  }
+
+  .diary-hero-image {
+    min-height: 320px;
+  }
+
+  .diary-stats {
+    gap: 16px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - ĐIỆN THOẠI
+   ========================================= */
+
+@media (max-width: 640px) {
+  .diary-page {
+    padding: 25px 16px 50px;
+  }
+
+  .diary-hero,
+  .diary-grid,
+  .diary-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .diary-hero {
+    border-radius: 20px;
+  }
+
+  .diary-hero-content {
+    padding: 28px;
+  }
+
+  .diary-hero h1 {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .diary-hero p {
+    font-size: 14px;
+  }
+
+  .diary-hero-image {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .diary-stats {
+    gap: 8px;
+    margin: 20px 0 30px;
+  }
+
+  .diary-stat {
+    padding: 15px 8px;
+    border-radius: 12px;
+  }
+
+  .diary-stat span {
+    font-size: 22px;
+  }
+
+  .diary-stat strong {
+    font-size: 24px;
+  }
+
+  .diary-stat p {
+    font-size: 11px;
+  }
+
+  .diary-form-card {
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+  }
+
+  .diary-form-heading h2,
+  .diary-collection h2 {
+    font-size: 28px;
+  }
+
+  .diary-form-row {
+    gap: 0;
+  }
+
+  .diary-field input,
+  .diary-field select,
+  .diary-field textarea {
+    font-size: 16px;
+  }
+
+  .diary-preview-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(85px, 1fr)
+    );
+    gap: 8px;
+  }
+
+  .diary-form-actions {
+    gap: 10px;
+  }
+
+  .diary-form-actions button {
+    flex: 1;
+    padding: 12px 15px;
+  }
+
+  .diary-card-image {
+    height: 220px;
+  }
+
+  .diary-card-content {
+    padding: 20px;
+  }
+
+  .diary-empty {
+    padding: 40px 20px;
+  }
+
+  .diary-empty h3 {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - ĐIỆN THOẠI MÀN HÌNH NHỎ
+   ========================================= */
+
+@media (max-width: 375px) {
+  .diary-hero-content {
+    padding: 22px;
+  }
+
+  .diary-hero h1 {
+    font-size: 30px;
+  }
+
+  .diary-stat p {
+    font-size: 10px;
+  }
+
+  .diary-form-card {
+    padding: 16px;
+  }
+
+  .diary-label {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   HỖ TRỢ GIẢM CHUYỂN ĐỘNG
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-page *,
+  .diary-page *::before,
+  .diary-page *::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* =========================================
+   MỞ CHI TIẾT NHẬT KÝ
+   ========================================= */
+
+.diary-card-image {
+  cursor: pointer;
+}
+
+.diary-card h3 {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.diary-card h3:hover {
+  color: #2f633d;
+}
+
+.diary-card-gallery button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* =========================================
+   MODAL CHI TIẾT NHẬT KÝ
+   ========================================= */
+
+.diary-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 25, 20, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.diary-modal {
+  width: 100%;
+  max-width: 950px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fffdf9;
+  color: #3c3025;
+  border-radius: 22px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+  animation: diaryModalAppear 0.25s ease;
+}
+
+@keyframes diaryModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.diary-modal * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TIÊU ĐỀ MODAL
+   ========================================= */
+
+.diary-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 28px;
+}
+
+.diary-modal-journey {
+  color: #2f633d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.diary-modal-header h2 {
+  font-family: "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+  color: #3c3025;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.diary-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #eee9df;
+  color: #3c3025;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.diary-modal-close:hover {
+  background: #e0d9cb;
+}
+
+/* =========================================
+   TRÌNH CHIẾU ẢNH
+   ========================================= */
+
+.diary-modal-gallery {
+  position: relative;
+  width: 100%;
+  height: min(50vh, 520px);
+  background: #171b17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.diary-modal-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: diaryImageAppear 0.2s ease;
+}
+
+@keyframes diaryImageAppear {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   NÚT CHUYỂN ẢNH
+   ========================================= */
+
+.diary-modal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2f633d;
+  font-size: 22px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.diary-modal-arrow:hover {
+  background: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+}
+
+.diary-modal-prev {
+  left: 18px;
+}
+
+.diary-modal-next {
+  right: 18px;
+}
+
+.diary-modal-counter {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   ẢNH THU NHỎ
+   ========================================= */
+
+.diary-modal-thumbnails {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 20px;
+  background: #f2eee5;
+}
+
+.diary-modal-thumbnail {
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  opacity: 0.65;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.diary-modal-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.diary-modal-thumbnail:hover {
+  opacity: 1;
+}
+
+.diary-modal-thumbnail.is-active {
+  border-color: #2f633d;
+  opacity: 1;
+}
+
+/* =========================================
+   NHẬT KÝ KHÔNG CÓ ẢNH
+   ========================================= */
+
+.diary-modal-no-image {
+  background: #e7efe6;
+  padding: 60px 20px;
+  text-align: center;
+  color: #2f633d;
+}
+
+.diary-modal-no-image span {
+  font-size: 50px;
+}
+
+/* =========================================
+   NỘI DUNG CHI TIẾT
+   ========================================= */
+
+.diary-modal-content {
+  padding: 25px 28px 30px;
+}
+
+.diary-modal-date {
+  color: #93805f;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.diary-modal-content h3 {
+  font-family: "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: #3c3025;
+  margin: 0 0 12px;
+}
+
+.diary-modal-content p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #756b60;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 20px;
+}
+
+.diary-modal-privacy {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e7efe6;
+  color: #2f633d;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE MODAL
+   ========================================= */
+
+@media (max-width: 640px) {
+  .diary-modal-overlay {
+    padding: 12px;
+  }
+
+  .diary-modal {
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .diary-modal-header {
+    padding: 18px;
+  }
+
+  .diary-modal-header h2 {
+    font-size: 24px;
+  }
+
+  .diary-modal-gallery {
+    height: 35vh;
+  }
+
+  .diary-modal-arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .diary-modal-prev {
+    left: 10px;
+  }
+
+  .diary-modal-next {
+    right: 10px;
+  }
+
+  .diary-modal-thumbnail {
+    width: 55px;
+    height: 55px;
+  }
+
+  .diary-modal-content {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-modal,
+  .diary-modal-main-image {
+    animation: none;
+  }
+
+  .diary-modal * {
+    transition: none;
+  }
+}
